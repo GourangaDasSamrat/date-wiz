@@ -163,7 +163,7 @@ If your change affects multiple modules, you can:
 
 3. **One PR per concern** — keep changes focused; avoid mixing features, refactors, and doc updates unless they're closely related
 
-4. **Use the PR template** — it's there to help! located at [.github/pull_request_template.md](./.github/pull_request_template.md)
+4. **Use the PR template** — it's there to help! located at [.github/pull_request_template.yml](./.github/pull_request_template.yml)
 
 ### Before Submitting
 

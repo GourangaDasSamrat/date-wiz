@@ -1,0 +1,76 @@
+name: Pull Request
+description: Describe your proposed changes
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What problem does this PR solve, or what feature does it add?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: change_type
+    attributes:
+      label: Type of change
+      multiple: true
+      options:
+        - "🐛 Bug fix (non-breaking change which fixes an issue)"
+        - "✨ New feature (non-breaking change which adds functionality)"
+        - "📝 Documentation (no code changes)"
+        - "♻️ Refactor (code change that is neither a fix nor a feature)"
+        - "⚡ Performance improvement"
+        - "🧪 Test (adding or updating tests)"
+        - "🔧 Chore (build, CI, tooling changes)"
+    validations:
+      required: true
+
+  - type: input
+    id: related_issues
+    attributes:
+      label: Related Issues
+      description: Closes #<issue-number> or link related issues/discussions
+      placeholder: "Closes #123"
+
+  - type: textarea
+    id: testing
+    attributes:
+      label: Testing
+      description: How did you test these changes?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: testing_checklist
+    attributes:
+      label: Testing checklist
+      options:
+        - label: Added/updated unit tests
+        - label: Tested with TypeScript strict mode
+        - label: Verified bundle size impact (if applicable)
+        - label: Tested against Node 18+
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: General checklist
+      options:
+        - label: My code follows the style guidelines of this project
+        - label: I have updated the documentation accordingly (README, ARCHITECTURE, etc.)
+        - label: I have added tests that prove my fix/feature works
+        - label: All new and existing tests pass
+        - label: I have not introduced any new runtime dependencies
+        - label: The commit message follows Conventional Commits
+        - label: I have read and agree to the Code of Conduct
+
+  - type: textarea
+    id: breaking_changes
+    attributes:
+      label: Breaking changes
+      description: If this is a breaking change, describe the migration path.
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Add any other context, screenshots, or information here.

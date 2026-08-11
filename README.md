@@ -261,7 +261,7 @@ npm test -- --watch  # watch mode during development
 
 - **Found a bug?** [Open a bug report](https://github.com/GourangaDasSamrat/date-wiz/issues/new?template=bug_report.yml) — include version, Node version, and minimal reproduction code
 - **Have a feature idea?** [Suggest an enhancement](https://github.com/GourangaDasSamrat/date-wiz/issues/new?template=feature_request.yml) — describe the problem, proposed API, and whether it needs new dependencies
-- **Questions or feedback?** [Start a discussion](https://github.com/GourangaDasSamrat/date-wiz/discussions) or open a [question issue](https://github.com/GourangaDasSamrat/date-wiz/issues/new?template=question.md)
+- **Questions or feedback?** [Start a discussion](https://github.com/GourangaDasSamrat/date-wiz/discussions) or open a [question issue](https://github.com/GourangaDasSamrat/date-wiz/issues/new?template=question.yml)
 - **Documentation unclear?** [Report a docs issue](https://github.com/GourangaDasSamrat/date-wiz/issues/new?template=documentation.yml)
 
 ### Before You Start
@@ -284,7 +284,7 @@ npm test -- --watch  # watch mode during development
 - [ ] No new runtime dependencies (discuss in an issue first if needed)
 - [ ] Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/)
 - [ ] Documentation updated (README, ARCHITECTURE, etc. if applicable)
-- [ ] Used the [PR template](./.github/pull_request_template.md)
+- [ ] Used the [PR template](./.github/pull_request_template.yml)
 
 ### Architecture
 
