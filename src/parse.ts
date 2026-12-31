@@ -16,8 +16,24 @@ const DAY_NAMES: Record<string, number> = {
   saturday: 6,
 };
 
+/** Construct a local date without remapping years 0–99 to 1900–1999. */
+function localDate(year: number, month: number, day: number): Date {
+  const date = new Date(0);
+  date.setHours(0, 0, 0, 0);
+  date.setFullYear(year, month - 1, day);
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return new Date(NaN);
+  }
+  return date;
+}
+
 /**
- * Pattern matchers — each returns `Date | null`.
+ * A null result means no match. An invalid Date means a recognized but
+ * impossible date, which must not fall through to permissive native parsing.
  * Order matters: more specific patterns first.
  */
 const PATTERNS: Array<(s: string) => Date | null> = [
@@ -82,26 +98,27 @@ const PATTERNS: Array<(s: string) => Date | null> = [
   (s) => {
     const m = s.match(/^(\d{4})(\d{2})(\d{2})$/);
     if (!m) return null;
-    return new Date(`${m[1]}-${m[2]}-${m[3]}`);
+    return localDate(Number(m[1]), Number(m[2]), Number(m[3]));
   },
 
   // ── DD-MM-YYYY or DD/MM/YYYY ──────────────────────────────────────────────
   (s) => {
     const m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
     if (!m) return null;
-    // Interpret as DD-MM-YYYY
-    return new Date(
-      `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`,
-    );
+    const first = Number(m[1]);
+    const second = Number(m[2]);
+    const year = Number(m[3]);
+    // Prefer day-first, but retain unambiguous month-first dates like 05/15/2024.
+    return second > 12
+      ? localDate(year, first, second)
+      : localDate(year, second, first);
   },
 
   // ── YYYY-MM-DD or YYYY/MM/DD ──────────────────────────────────────────────
   (s) => {
     const m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
     if (!m) return null;
-    return new Date(
-      `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`,
-    );
+    return localDate(Number(m[1]), Number(m[2]), Number(m[3]));
   },
 
   // ── "May 15" / "15 May" / "May 15, 2024" ─────────────────────────────────
@@ -151,7 +168,9 @@ export function parse(
 
   for (const pattern of PATTERNS) {
     const result = pattern(s);
-    if (result && isValid(result)) return clone(result);
+    if (result === null) continue;
+    if (isValid(result)) return clone(result);
+    break;
   }
 
   return fallback as null;
