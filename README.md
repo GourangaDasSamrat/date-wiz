@@ -153,6 +153,8 @@ parse("next_monday"); // next Monday
 parse("last_friday"); // last Friday
 ```
 
+Numeric dates without a time are parsed at local midnight. Day-first order takes precedence for ambiguous inputs such as `03/04/2024` (3 April). Impossible dates such as `2024-02-30` return `null` or your configured fallback. To specify a UTC instant, include a time and offset, for example `2024-05-15T00:00:00Z`.
+
 → [All supported formats](https://GourangaDasSamrat.github.io/date-wiz-docs/api/parse/)
 
 ---
